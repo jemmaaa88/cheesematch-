@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CheeseMatch — Kue Modern & Matcha Magic</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="CheeseMatch — restoran kue modern dengan sentuhan keju dan matcha. Pesan online, checkout cepat."/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FFF59D"/><stop offset="1" stop-color="#FFD54A"/></linearGradient></defs><rect rx="18" width="100" height="100" fill="url(#g)"/><circle cx="70" cy="30" r="18" fill="#7FB77E" opacity="0.95"/></svg>
+      </div>
+      <div>
+        <h1>CheeseMatch</h1>
+        <p class="tag">Kue artisanal — sentuhan keju & matcha</p>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button id="cartBtn" class="cart-btn">Keranjang (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <h2>Rasakan Manisnya Keju, Hangatnya Matcha</h2>
+        <p>Menu kue pilihan dibuat langsung oleh Jemalia Khairany — segar, estetis, dan siap dipesan.</p>
+        <a href="#menu" class="cta">Lihat Menu</a>
+      </div>
+      <div class="hero-slider" id="heroSlider">
+        <div class="slide active"><img src="assets/slide1.svg" alt="Kue keju"/></div>
+        <div class="slide"><img src="assets/slide2.svg" alt="Kue matcha"/></div>
+        <div class="slide"><img src="assets/slide3.svg" alt="Dessert modern"/></div>
+        <button class="slide-prev" aria-label="Sebelumnya">&lsaquo;</button>
+        <button class="slide-next" aria-label="Lanjutkan">&rsaquo;</button>
+      </div>
+    </section>
+
+    <!-- Menu / Products -->
+    <section id="menu" class="menu">
+      <h3>Menu Andalan</h3>
+      <div class="products" id="products">
+        <!-- Product cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <h3>Testimoni Pelanggan</h3>
+      <div class="testi-grid">
+        <blockquote>
+          "Rasa kue keju terbaik yang pernah saya coba — lembut, creamy, dan tidak terlalu manis." <cite>— Fitri, Jakarta</cite>
+        </blockquote>
+        <blockquote>
+          "Matcha mereka wangi dan pas. Desain kemasannya juga aesthetic, cocok untuk kado." <cite>— Rudi, Bandung</cite>
+        </blockquote>
+        <blockquote>
+          "Proses checkout cepat dan packing rapi. Recomended!" <cite>— Sinta, Surabaya</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- About / Owner -->
+    <section class="about">
+      <div>
+        <h3>Tentang CheeseMatch</h3>
+        <p>Halo, saya <strong>Jemalia Khairany</strong>, pemilik CheeseMatch. Kami membuat kue yang mempertemukan rasa keju lembut dan matcha autentik — dibuat dengan bahan berkualitas, tanpa pengawet.</p>
+      </div>
+      <div class="owner-photo"><img src="assets/owner.svg" alt="Pemilik Jemalia Khairany" /></div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="site-footer">
+      <div>
+        <p>© <span id="year"></span> CheeseMatch. All rights reserved.</p>
+        <p>Alamat: Jalan Contoh No.1 — Pesan via site ini.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeCart">&times;</button>
+      <h4>Keranjangmu</h4>
+      <div id="cartItems"></div>
+      <div class="cart-summary">
+        <div>Total: <strong id="cartTotal">Rp0</strong></div>
+        <button id="checkoutBtn" class="btn primary">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeCheckout">&times;</button>
+      <h4>Checkout</h4>
+      <form id="checkoutForm">
+        <label>Nama lengkap<input type="text" name="name" required /></label>
+        <label>Nomor telepon<input type="tel" name="phone" required /></label>
+        <label>Alamat<input type="text" name="address" required /></label>
+        <label>Catatan (opsional)<textarea name="note"></textarea></label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Bayar & Pesan</button>
+          <button type="button" class="btn" id="cancelCheckout">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
